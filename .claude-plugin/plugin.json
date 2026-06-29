@@ -1,0 +1,33 @@
+{
+  "name": "lang-switch",
+  "version": "0.1.0",
+  "description": "Thai input → Claude reasons in English → concise Thai output. Saves ~40-70% output tokens. (ผู้ใช้พิมพ์ไทย Claude คิดอังกฤษ ตอบไทยกระชับ)",
+  "author": {
+    "name": "chairat srikeaw"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/lang-switch-session-start.js\"",
+            "timeout": 5,
+            "statusMessage": "Loading lang-switch..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/lang-switch-prompt.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
