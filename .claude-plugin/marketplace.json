@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "lang-switch",
+  "description": "Thai input plugin — user writes Thai, Claude reasons in English, responds in concise Thai. Saves ~40-70% output tokens.",
+  "owner": {
+    "name": "chairat srikeaw"
+  },
+  "plugins": [
+    {
+      "name": "lang-switch",
+      "description": "พิมพ์ไทย Claude คิดอังกฤษ ตอบไทยกระชับ ประหยัด output token ~40-70%",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

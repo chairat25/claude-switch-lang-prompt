@@ -34,8 +34,9 @@ claude plugin install /path/to/claude-switch-lang-prompt
 - Claude รับ intent จากภาษาไทยอย่างครบถ้วน
 - คิดและวางแผนภายในเป็นภาษาอังกฤษ
 - ตอบกลับเป็นภาษาไทยกระชับ ตัดคำฟุ่มเฟือยออก
+- ศัพท์เทคนิคทั่วไปในเนื้อความ (commit, deploy, refactor, ฯลฯ) → แปะคำแปลไทย 1 คำในวงเล็บกำกับทุกครั้ง เช่น `refactor (จัดโครงสร้าง)`
 
-โค้ด / path / command / technical term → ยังเป็นอังกฤษเสมอ
+โค้ด / path / command / proper noun (ชื่อแบรนด์) → ยังเป็นอังกฤษเสมอ ไม่แปะคำแปล
 
 ---
 
@@ -52,6 +53,18 @@ tests/
   test_config.js
   test_prompt_hook.js
 ```
+
+---
+
+## วัดผลประหยัด token
+
+```bash
+npm run benchmark
+```
+
+รันเทียบ before (ตอบแบบ verbose ไม่มี lang-switch) vs after (ตอบกระชับ + gloss มี lang-switch) จาก sample ใน `benchmark/samples.js` นับ token ด้วย `gpt-tokenizer` แล้วเขียนผลไปที่ `benchmark/RESULTS.md`
+
+ตัวเลขเป็น **ประมาณการ** จาก sample ที่เขียนไว้ล่วงหน้า ไม่ใช่วัดจาก live model response
 
 ---
 

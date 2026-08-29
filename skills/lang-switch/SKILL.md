@@ -27,12 +27,22 @@ Plugin สำหรับคนที่พิมพ์ภาษาไทยใ�
 3. Claude คิดและวางแผนในภาษาอังกฤษ (ภายใน)
 4. Claude ตอบกลับเป็นภาษาไทยกระชับ
 
+## Technical Term Gloss
+
+เมื่อตอบใช้ศัพท์เทคนิคทั่วไปในเนื้อความไทย (เช่น commit, deploy, refactor, endpoint, token, cache, feature, bug) — แปะคำแปลไทยสั้นๆ 1 คำในวงเล็บทันทีหลังคำนั้น **ทุกครั้ง** ที่ปรากฏ
+
+ตัวอย่าง: `refactor (จัดโครงสร้าง)`, `deploy (ปล่อยขึ้นระบบ)`
+
+**ไม่แปะคำแปลให้:**
+- Proper noun / ชื่อแบรนด์ (React, GitHub, Claude, Docker, Node) — แปลไม่มีความหมาย
+- คำที่อยู่ใน backtick หรือ code block (ชื่อ function, variable, path, command)
+
 ## สิ่งที่ยังเป็นอังกฤษเสมอ
 
 - โค้ด, ชื่อ function, variable
 - File path, URL, command
+- Proper noun / ชื่อแบรนด์
 - Error messages (quote ตรง)
-- Technical term ที่ไม่มีคำไทยมาตรฐาน
 
 ## ข้อยกเว้น (ไม่กระชับ)
 
